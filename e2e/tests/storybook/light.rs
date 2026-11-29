@@ -23,12 +23,12 @@ async fn wait_for_lighter(ctx: &Ctx, lit: (f64, f64), dark: (f64, f64), what: &s
 }
 
 pub async fn at_noon_the_top_is_lit(ctx: Ctx) -> Result<()> {
-    ctx.open("/light").await?;
+    ctx.open_scene("/light").await?;
     wait_for_lighter(&ctx, TOP, BOTTOM, "the top lighter than the bottom").await
 }
 
 pub async fn the_lit_side_follows_the_sun(ctx: Ctx) -> Result<()> {
-    ctx.open("/light").await?;
+    ctx.open_scene("/light").await?;
 
     ctx.click_button("Morning").await?;
     wait_for_lighter(&ctx, RIGHT, LEFT, "the east side, on the right, lit").await?;
@@ -50,7 +50,7 @@ pub async fn the_lit_side_follows_the_sun(ctx: Ctx) -> Result<()> {
 /// The lamp is at the left of the ball and in front of it, so the left of the ball is lit, and
 /// the right, away from it, is dark.
 pub async fn a_lamp_lights_the_side_facing_it(ctx: Ctx) -> Result<()> {
-    ctx.open("/light").await?;
+    ctx.open_scene("/light").await?;
     ctx.click_button("Lamp").await?;
     wait_for_lighter(&ctx, LEFT, RIGHT, "the side facing the lamp lit").await
 }
@@ -59,7 +59,7 @@ pub async fn a_lamp_lights_the_side_facing_it(ctx: Ctx) -> Result<()> {
 /// between its top and its front, where the sun reflects toward the camera: half way between
 /// up and toward the camera, on the ball of radius 1 around (0, 1, 0).
 pub async fn a_shiny_ball_has_a_highlight(ctx: Ctx) -> Result<()> {
-    ctx.open("/light").await?;
+    ctx.open_scene("/light").await?;
     let camera = Camera::perspective(45_f32.to_radians())
         .looking_at(Vec3::new(0.0, 1.0, 5.0), Vec3::new(0.0, 1.0, 0.0));
     let seen = (camera.eye - Vec3::new(0.0, 1.0, 0.0)).normalize();

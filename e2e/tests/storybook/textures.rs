@@ -39,7 +39,7 @@ fn is_metal([red, green, blue, _]: [u8; 4]) -> bool {
 }
 
 pub async fn the_crate_has_its_image_from_a_file(ctx: Ctx) -> Result<()> {
-    ctx.open("/textures").await?;
+    ctx.open_scene("/textures").await?;
     // On a plank of its front, away from the brace across it, and the ribs of metal.
     let crate_ = Transform::from_translation(Vec3::new(-2.0, 0.5, -0.5))
         .with_rotation(Quat::from_rotation_y(0.4))
@@ -57,7 +57,7 @@ pub async fn the_preloaded_metal_shows_at_once(ctx: Ctx) -> Result<()> {
     const FETCHED: &str = "return performance.getEntriesByType('resource')
         .some((entry) => entry.name.split('/').pop().startsWith('metal.'));";
 
-    ctx.open("/textures").await?;
+    ctx.open_scene("/textures").await?;
     let crate_ = Transform::from_translation(Vec3::new(-2.0, 0.5, -0.5))
         .with_rotation(Quat::from_rotation_y(0.4))
         .to_matrix();
@@ -89,7 +89,7 @@ pub async fn the_preloaded_metal_shows_at_once(ctx: Ctx) -> Result<()> {
 /// The scene tells how many of its images came: the wood and the preloaded metal, then the metal
 /// only, the wood let go when the crate is metal, and both again when it's wooden.
 pub async fn the_images_that_came_are_counted(ctx: Ctx) -> Result<()> {
-    ctx.open("/textures").await?;
+    ctx.open_scene("/textures").await?;
     ctx.wait_for_text("Images loaded: 2 of 2, 0 failed").await?;
 
     ctx.click_button("Metal").await?;
@@ -99,15 +99,10 @@ pub async fn the_images_that_came_are_counted(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn the_floor_is_tiled_with_pixels(ctx: Ctx) -> Result<()> {
-    ctx.open("/textures").await?;
+    ctx.open_scene("/textures").await?;
     // Two tiles side by side, a light and a dark one.
     let (light, dark) = (Vec3::new(0.5, 0.0, 2.5), Vec3::new(1.5, 0.0, 2.5));
     let (x, y) = ctx.spot(&camera(), dark).await?;
-    ctx.wait_for("the scene drawn", async || {
-        Ok((ctx.brightness(x, y).await? > 0).then_some(()))
-    })
-    .await?;
-
     let (light_x, light_y) = ctx.spot(&camera(), light).await?;
     let (light, dark) = (
         ctx.brightness(light_x, light_y).await?,
@@ -121,7 +116,7 @@ pub async fn the_floor_is_tiled_with_pixels(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn the_holes_in_the_fence_show_what_is_behind(ctx: Ctx) -> Result<()> {
-    ctx.open("/textures").await?;
+    ctx.open_scene("/textures").await?;
     // The middle bar, and the hole left of it at the top, the red box behind.
     wait_for(
         &ctx,

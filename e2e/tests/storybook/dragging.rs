@@ -21,7 +21,7 @@ fn is_red([red, green, blue, _]: [u8; 4]) -> bool {
 
 /// Opens the story, once its scene is drawn.
 async fn open(ctx: &Ctx) -> Result<()> {
-    ctx.open("/dragging").await?;
+    ctx.open_scene("/dragging").await?;
     ctx.wait_for_text("Drag the boxes").await?;
     let (x, y) = ctx.spot(&camera(), RED).await?;
     ctx.wait_for("the red box drawn", async || {

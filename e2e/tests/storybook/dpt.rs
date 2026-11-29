@@ -50,12 +50,14 @@ async fn wait_for_at(
 
 /// Opens the story, and waits until all the bodies have fallen and are at rest.
 async fn open_at_rest(ctx: &Ctx) -> Result<()> {
-    ctx.open("/dpt").await?;
+    ctx.open_scene("/dpt").await?;
     ctx.wait_for_text("All at rest.").await?;
     wait_for_at(ctx, STEEL, is_steel, true, "the steel ball on the floor").await
 }
 
 pub async fn the_bodies_fall_onto_the_tiles_and_come_to_rest(ctx: Ctx) -> Result<()> {
+    // Not `open_scene`: the bodies fall from the first frame on, and some may be at rest by the
+    // time its picture is seen. The pixels are read once all are, long after the first picture.
     ctx.open("/dpt").await?;
     ctx.wait_for_text("DPT: Dragging + Physics + Textures")
         .await?;
@@ -69,7 +71,7 @@ pub async fn the_bodies_fall_onto_the_tiles_and_come_to_rest(ctx: Ctx) -> Result
 }
 
 pub async fn the_weights_are_told(ctx: Ctx) -> Result<()> {
-    ctx.open("/dpt").await?;
+    ctx.open_scene("/dpt").await?;
     ctx.wait_for_text("steel ball 2.09").await?;
     ctx.wait_for_text("wooden ball 0.27").await?;
     ctx.wait_for_text("balloon 0.05").await

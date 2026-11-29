@@ -49,7 +49,10 @@ error (a panic in WASM, for example), unless the test allows it with `ctx.allow_
 - Tests of a story are in `tests/storybook/<story>.rs`, named like the story's module in
   `storybook/src/`. A test is `async fn name(ctx: Ctx) -> Result<()>`, registered in
   `tests/storybook/main.rs` with `browser_tests!`.
-- `ctx.open(path)` waits until the app takes over the page rendered by the server.
+- `ctx.open_scene(path)` opens a story once its scene shows its first picture. `ctx.open(path)`
+  waits only until the app takes over the page rendered by the server: the canvas may still be
+  blank then and show the white page behind it, which a check of a light pixel would take for
+  the scene. WebGPU shows its first picture later in a window than headless.
 - What a scene draws is read with `ctx.pixel(x, y)` and `ctx.wait_for_pixel(...)`, at a
   fraction of the canvas's width and height. They read a screenshot of the canvas, as the page
   shows it: the browser lets go of a WebGPU picture once it's shown, and asking the canvas for

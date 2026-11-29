@@ -6,7 +6,7 @@ use vertigo_3d_e2e::prelude::*;
 const RED: [u8; 4] = [204, 51, 51, 255];
 
 pub async fn the_ball_hides_and_shows_again(ctx: Ctx) -> Result<()> {
-    ctx.open("/cubes").await?;
+    ctx.open_scene("/cubes").await?;
     ctx.wait_for_pixel(0.5, 0.5, RED, "the ball in the middle")
         .await?;
 
@@ -19,7 +19,7 @@ pub async fn the_ball_hides_and_shows_again(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn the_camera_goes_round(ctx: Ctx) -> Result<()> {
-    ctx.open("/cubes").await?;
+    ctx.open_scene("/cubes").await?;
     ctx.wait_for_pixel(0.5, 0.5, RED, "the ball in the middle")
         .await?;
     let before = ctx.picture().await?;

@@ -29,12 +29,14 @@ async fn wait_for_red_at_rest(ctx: &Ctx, there: bool, what: &str) -> Result<()> 
 
 /// Opens the story, and waits until all the bodies have fallen and are at rest.
 async fn open_at_rest(ctx: &Ctx) -> Result<()> {
-    ctx.open("/physics").await?;
+    ctx.open_scene("/physics").await?;
     ctx.wait_for_text("All at rest.").await?;
     wait_for_red_at_rest(ctx, true, "the red box on the floor").await
 }
 
 pub async fn the_bodies_fall_and_come_to_rest(ctx: Ctx) -> Result<()> {
+    // Not `open_scene`: the bodies fall from the first frame on, and some may be at rest by the
+    // time its picture is seen. The pixels are read once all are, long after the first picture.
     ctx.open("/physics").await?;
     ctx.wait_for_text("Moving: 7 of 7").await?;
     ctx.wait_for_text("All at rest.").await?;

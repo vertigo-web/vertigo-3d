@@ -20,7 +20,7 @@ async fn pixel_of(ctx: &Ctx, behind: bool, point: Vec3) -> Result<[u8; 4]> {
 }
 
 pub async fn the_nearer_pane_shows_more_of_its_color(ctx: Ctx) -> Result<()> {
-    ctx.open("/glass").await?;
+    ctx.open_scene("/glass").await?;
     let through_both = Vec3::new(0.0, 1.2, RED_FRONT);
     ctx.wait_for("red over green from the front", async || {
         let [red, green, ..] = pixel_of(&ctx, false, through_both).await?;
@@ -38,7 +38,7 @@ pub async fn the_nearer_pane_shows_more_of_its_color(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn a_pane_tints_what_is_behind_it(ctx: Ctx) -> Result<()> {
-    ctx.open("/glass").await?;
+    ctx.open_scene("/glass").await?;
     // Through the red pane alone, the night sky behind it.
     let red_alone = Vec3::new(-0.9, 1.4, RED_FRONT);
     ctx.wait_for("the sky tinted red, not covered", async || {
@@ -49,7 +49,7 @@ pub async fn a_pane_tints_what_is_behind_it(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn a_window_shows_through_its_glass_and_not_its_frame(ctx: Ctx) -> Result<()> {
-    ctx.open("/glass").await?;
+    ctx.open_scene("/glass").await?;
     // Its front, 1.4 across at (2.6, 0.8, 0.6), the frame at its edges.
     let at = |u: f32, v: f32| Vec3::new(2.6 + 1.4 * (u - 0.5), 0.8 - 1.4 * (v - 0.5), 0.625);
     let (frame, glass) = (at(0.05, 0.5), at(0.3, 0.25));
