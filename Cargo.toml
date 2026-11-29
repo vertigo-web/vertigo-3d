@@ -20,8 +20,8 @@ edition = "2024"
 exclude = ["/.github"]
 
 [workspace.dependencies]
-vertigo = "0.14.4"
-vertigo-testing = "0.14.4"
+vertigo = "0.15"
+vertigo-testing = "0.15"
 
 # For the library, its storybook and its end-to-end tests alike
 [workspace.lints.rust]
