@@ -43,7 +43,7 @@ hidden by the objects before it and seen through glass.
 Dependencies:
 
 ```toml
-vertigo = "0.14"
+vertigo = "0.15"
 vertigo-3d = "0.1"
 ```
 
