@@ -50,7 +50,7 @@ const ONE: Vec3 = Vec3::new(1.0, 0.0, 2.5);
 const TWO: Vec3 = Vec3::new(2.0, 0.0, 2.5);
 
 pub async fn the_grid_has_the_spacing_chosen(ctx: Ctx) -> Result<()> {
-    ctx.open("/layers").await?;
+    ctx.open_scene("/layers").await?;
     wait_until(&ctx, "a line every 1", ONE, is_grid, true).await?;
 
     ctx.click_button("Coarse").await?;
@@ -60,7 +60,7 @@ pub async fn the_grid_has_the_spacing_chosen(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn the_cube_hides_the_lines_behind_it(ctx: Ctx) -> Result<()> {
-    ctx.open("/layers").await?;
+    ctx.open_scene("/layers").await?;
     wait_until(
         &ctx,
         "the X axis beside the cube",
@@ -78,7 +78,7 @@ pub async fn the_cube_hides_the_lines_behind_it(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn the_fountain_goes_on_with_the_frames(ctx: Ctx) -> Result<()> {
-    ctx.open("/layers").await?;
+    ctx.open_scene("/layers").await?;
     wait_until(&ctx, "the grid", ONE, is_grid, true).await?;
     let before = ctx.picture().await?;
     ctx.wait_for("the drops moved", async || {
@@ -88,7 +88,7 @@ pub async fn the_fountain_goes_on_with_the_frames(ctx: Ctx) -> Result<()> {
 }
 
 pub async fn the_glass_blends_its_own_way_after_the_fountain(ctx: Ctx) -> Result<()> {
-    ctx.open("/layers").await?;
+    ctx.open_scene("/layers").await?;
     // Near its top corner, with no drop behind: the fountain adds what it draws to what is there,
     // and the scene blends by alpha again after it.
     wait_until(
@@ -104,7 +104,7 @@ pub async fn the_glass_blends_its_own_way_after_the_fountain(ctx: Ctx) -> Result
 /// WebGL's context lost and given back, or WebGPU's device lost and another one given: the
 /// layers are made again on it.
 pub async fn a_context_given_back_has_its_layers_made_again(ctx: Ctx) -> Result<()> {
-    ctx.open("/layers").await?;
+    ctx.open_scene("/layers").await?;
     wait_until(&ctx, "the grid", ONE, is_grid, true).await?;
 
     match drawing() {

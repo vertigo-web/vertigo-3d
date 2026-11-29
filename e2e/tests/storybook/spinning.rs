@@ -6,7 +6,7 @@ use vertigo_3d_e2e::prelude::*;
 const NIGHT: [u8; 4] = [13, 13, 38, 255];
 
 pub async fn the_cube_turns(ctx: Ctx) -> Result<()> {
-    ctx.open("/spinning").await?;
+    ctx.open_scene("/spinning").await?;
 
     // How wide the cube is across the middle: the pixels of the row that aren't the background.
     let width = async || -> Result<usize> {

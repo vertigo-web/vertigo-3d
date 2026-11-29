@@ -11,13 +11,13 @@ const NIGHT: [u8; 4] = [13, 13, 38, 255];
 const SUNSET: [u8; 4] = [250, 140, 61, 255];
 
 pub async fn scene_shows_its_background(ctx: Ctx) -> Result<()> {
-    ctx.open("/background").await?;
+    ctx.open_scene("/background").await?;
     ctx.wait_for_pixel(0.5, 0.5, NIGHT, "the night background")
         .await
 }
 
 pub async fn scene_draws_again_when_the_background_changes(ctx: Ctx) -> Result<()> {
-    ctx.open("/background").await?;
+    ctx.open_scene("/background").await?;
     ctx.wait_for_pixel(0.5, 0.5, NIGHT, "the night background")
         .await?;
 
@@ -33,7 +33,7 @@ pub async fn the_scenes_are_drawn_as_the_run_draws(ctx: Ctx) -> Result<()> {
         return canvas.getContext('webgpu') !== null ? 'webgpu'
             : canvas.getContext('webgl2') !== null ? 'webgl' : 'none';";
 
-    ctx.open("/background").await?;
+    ctx.open_scene("/background").await?;
     ctx.wait_for_pixel(0.5, 0.5, NIGHT, "the night background")
         .await?;
     let kind = ctx.js(KIND).await?;

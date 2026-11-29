@@ -29,7 +29,7 @@ async fn click(ctx: &Ctx, point: Vec3) -> Result<()> {
 
 /// Opens the story, once its scene is drawn.
 async fn open(ctx: &Ctx) -> Result<()> {
-    ctx.open("/picking").await?;
+    ctx.open_scene("/picking").await?;
     ctx.wait_for_text("Over: nothing").await?;
     let (x, y) = ctx.spot(&camera(), MIDDLE).await?;
     ctx.wait_for("the middle cube drawn", async || {

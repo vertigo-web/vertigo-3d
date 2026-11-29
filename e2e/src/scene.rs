@@ -9,6 +9,7 @@ use crate::Ctx;
 
 /// Helpers of the storybook's scenes.
 pub trait SceneExt {
+    async fn open_scene(&self, path: &str) -> Result<()>;
     async fn click_button(&self, label: &str) -> Result<()>;
     async fn pixel(&self, x: f64, y: f64) -> Result<[u8; 4]>;
     async fn wait_for_pixel(&self, x: f64, y: f64, rgba: [u8; 4], what: &str) -> Result<()>;
@@ -59,6 +60,16 @@ impl Picture {
         })
     }
 
+    /// Whether nothing is drawn on it yet: it shows the page behind it, white all over. No scene
+    /// of the storybook has a white background.
+    pub fn is_blank(&self) -> bool {
+        self.pixels
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .all(|[red, green, blue, _]| [*red, *green, *blue] == [255; 3])
+    }
+
     /// The pixel at `x` and `y` in pixels from the top left corner.
     pub fn pixel(&self, x: usize, y: usize) -> Option<[u8; 4]> {
         if x >= self.width || y >= self.height {
@@ -98,6 +109,18 @@ pub fn on_canvas(camera: &Camera, point: Vec3, aspect: f32) -> (f64, f64) {
 }
 
 impl SceneExt for Ctx {
+    /// Opens the story at `path`, as `Ctx::open` does, once its scene shows its first picture.
+    /// Until then the canvas is blank (see [`Picture::is_blank`]), which a check of a light pixel
+    /// would take for what the scene drew: WebGPU shows its first picture a while after the app
+    /// takes over the page, longer in a window than headless.
+    async fn open_scene(&self, path: &str) -> Result<()> {
+        self.open(path).await?;
+        self.wait_for("the first picture of the scene", async || {
+            Ok((!self.canvas_picture().await?.is_blank()).then_some(()))
+        })
+        .await
+    }
+
     /// Clicks the `<button>` with exactly this text.
     async fn click_button(&self, label: &str) -> Result<()> {
         self.find(By::XPath(format!(

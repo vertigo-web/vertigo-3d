@@ -49,10 +49,18 @@ impl Env for TestEnv {
         // WebGL on a machine without a GPU: Chrome no longer falls back to drawing it in
         // software by itself. Safe here, as the suite opens only the storybook. WebGPU too, on
         // Vulkan of SwiftShader, with WebGL on ANGLE of SwiftShader: with other renderers Chrome
-        // destroys the device once it shows a picture.
+        // destroys the device once it shows a picture. A pixel of the page a pixel of the screen,
+        // as headless: on a screen scaled up (`E2E_HEADLESS=0`) the window wouldn't fit it, the
+        // page would be cut off below the canvas, and so the screenshots of it and the pointer
+        // aimed from its middle. vertigo-testing gives it to Chrome itself after 0.15.0: then it
+        // goes from here.
         let args: &[&str] = match drawing() {
-            Drawing::WebGl => &["--enable-unsafe-swiftshader"],
+            Drawing::WebGl => &[
+                "--force-device-scale-factor=1",
+                "--enable-unsafe-swiftshader",
+            ],
             Drawing::WebGpu => &[
+                "--force-device-scale-factor=1",
                 "--enable-unsafe-swiftshader",
                 "--enable-unsafe-webgpu",
                 "--enable-features=Vulkan",

@@ -27,7 +27,7 @@ async fn ridges(ctx: &Ctx) -> Result<(u32, u32)> {
 }
 
 pub async fn a_normal_map_shows_ridges_the_light_falls_on(ctx: Ctx) -> Result<()> {
-    ctx.open("/relief").await?;
+    ctx.open_scene("/relief").await?;
     ctx.wait_for("the flat wall, as light all over", async || {
         let (up, down) = ridges(&ctx).await?;
         Ok((up > 150 && up.abs_diff(down) <= 9).then_some(()))
@@ -46,7 +46,7 @@ pub async fn a_normal_map_shows_ridges_the_light_falls_on(ctx: Ctx) -> Result<()
 }
 
 pub async fn a_height_map_shifts_the_ridges_seen_at_a_slant(ctx: Ctx) -> Result<()> {
-    ctx.open("/relief").await?;
+    ctx.open_scene("/relief").await?;
     ctx.click_button("Bumpy").await?;
     ctx.wait_for("the ridges", async || {
         let (up, down) = ridges(&ctx).await?;
@@ -73,7 +73,7 @@ async fn canvas_width(ctx: &Ctx) -> Result<u64> {
 /// A low detail draws half as many pixels across, and the wall flat, without its relief: a
 /// computer back at the full detail draws all again.
 pub async fn a_low_detail_draws_fewer_pixels_and_no_relief(ctx: Ctx) -> Result<()> {
-    ctx.open("/relief").await?;
+    ctx.open_scene("/relief").await?;
     ctx.click_button("Bumpy").await?;
     ctx.wait_for("the ridges", async || {
         let (up, down) = ridges(&ctx).await?;

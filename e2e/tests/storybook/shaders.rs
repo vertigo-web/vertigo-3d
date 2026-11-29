@@ -15,7 +15,7 @@ async fn two_pictures(ctx: &Ctx) -> Result<(String, String)> {
 }
 
 pub async fn a_ball_without_code_of_its_own_stands_still(ctx: Ctx) -> Result<()> {
-    ctx.open("/shaders").await?;
+    ctx.open_scene("/shaders").await?;
     ctx.wait_for("the ball drawn", async || {
         Ok((ctx.brightness(MIDDLE.0, MIDDLE.1).await? > 300).then_some(()))
     })
@@ -28,7 +28,7 @@ pub async fn a_ball_without_code_of_its_own_stands_still(ctx: Ctx) -> Result<()>
 /// The ripples move the ball's outline, so its edge is sometimes the ball and sometimes the
 /// background.
 pub async fn the_ripples_of_a_vertex_shader_move_the_outline(ctx: Ctx) -> Result<()> {
-    ctx.open("/shaders").await?;
+    ctx.open_scene("/shaders").await?;
     ctx.click_button("Rippling").await?;
     let (first, second) = two_pictures(&ctx).await?;
     ensure!(first != second, "the rippling ball stood still");
@@ -48,7 +48,7 @@ pub async fn the_ripples_of_a_vertex_shader_move_the_outline(ctx: Ctx) -> Result
 /// The rainbow colors the middle of the ball, its red, green and blue apart, and in other ones
 /// with the time.
 pub async fn a_fragment_shader_colors_the_ball_with_the_time(ctx: Ctx) -> Result<()> {
-    ctx.open("/shaders").await?;
+    ctx.open_scene("/shaders").await?;
     ctx.click_button("Rainbow").await?;
 
     let mut seen: Vec<[u8; 4]> = Vec::new();
@@ -57,7 +57,7 @@ pub async fn a_fragment_shader_colors_the_ball_with_the_time(ctx: Ctx) -> Result
         seen.push(pixel);
         let colorful = seen.iter().any(|[red, green, blue, _]| {
             let (least, most) = ((*red).min(*green).min(*blue), (*red).max(*green).max(*blue));
-            most > least + 60
+            most - least > 60
         });
         let changing = seen.iter().any(|other| other != &pixel);
         Ok((colorful && changing).then_some(()))
